@@ -1,0 +1,97 @@
+/* Базові стилі для сторінки */
+body {
+    font-family: Arial, sans-serif;
+    background-color: lightgreen; /* Початковий колір */
+    transition: background-color 0.5s ease; /* Плавка зміна фону */
+}
+
+/* Великий заголовок */
+#h1 {
+    font-size: 46px;
+}
+
+/* Великий текст опису */
+#text {
+    font-size: 26px;
+    line-height: 1.6;
+}
+
+/* Велика картинка із відступом для кнопок */
+#myImage {
+    width: 700px;
+    height: auto;
+    margin-bottom: 50px; /* Зсуває кнопки вниз */
+    display: block;
+}
+
+/* Контейнер для кнопок, щоб вони стояли в ряд */
+.buttons-container {
+    display: block;
+}
+
+/* Красиві анімовані кнопки */
+button {
+    position: relative;
+    padding: 15px 25px;
+    font-size: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    display: inline-block;
+    width: 180px;
+    height: 55px;
+    text-align: center;
+    color: #fff;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 30px;
+    z-index: 1;
+    user-select: none;
+    cursor: pointer;
+    
+    background: linear-gradient(90deg, #03a9f4, #f441a5, #ffeb3b, #03a9f4);
+    background-size: 400%;
+    
+    margin-right: 15px;
+    margin-bottom: 15px;
+}
+
+/* Анімація переливу */
+button:hover {
+    animation: animate-49 8s linear infinite;
+}
+
+@keyframes animate-49 {
+    0% { background-position: 0%; }
+    100% { background-position: 400%; }
+}
+
+/* Ефект неонової підсвітки при наведенні */
+button:before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    bottom: -5px;
+    left: -5px;
+    z-index: -1;
+    background: linear-gradient(90deg, #03a9f4, #f441a5, #ffeb3b, #03a9f4);
+    background-size: 400%;
+    border-radius: 40px;
+    opacity: 0;
+    transition: .5s;
+}
+
+button:hover:before {
+    filter: blur(20px);
+    opacity: 1;
+    animation: animate-49 8s linear infinite;
+}
+
+button:disabled {
+    pointer-events: none;
+    opacity: .65;
+    color: #7e7e7e;
+    box-shadow: none;
+    background: #dcdcdc;
+}
